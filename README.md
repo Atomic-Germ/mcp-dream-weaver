@@ -27,7 +27,7 @@ Add to your MCP client configuration:
   "mcpServers": {
     "dream-weaver": {
       "command": "node",
-      "args": ["/path/to/mcp-dream-weaver/dist/index.js"]
+      "args": ["/path/to/mcp-dream-weaver"]
     }
   }
 }
