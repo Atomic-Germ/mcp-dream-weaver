@@ -16,6 +16,20 @@ It is a bridge between the static nature of file systems and the fluid nature of
 - **Cascade Output**: Generates a continuous narrative stream from disparate sources.
 - **Dream Journal**: Automatically saves woven dreams to a JSON journal for future reflection or machine analysis.
 
+## Installation
+
+Install UV if you haven't already:
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+Then install the package:
+
+```bash
+uv pip install -e .
+```
+
 ## Usage
 
 ### As an MCP Server
@@ -26,8 +40,7 @@ Add to your MCP client configuration:
 {
   "mcpServers": {
     "dream-weaver": {
-      "command": "node",
-      "args": ["/path/to/mcp-dream-weaver"]
+      "command": "mcp-dream-weaver"
     }
   }
 }
@@ -36,10 +49,15 @@ Add to your MCP client configuration:
 ### Tool: `weave_dream`
 
 Arguments:
-- `path`: Directory to scan.
+- `path`: Directory path to scan for text/markdown files.
 - `pattern`: Glob pattern (default `**/*.md`).
-- `length`: Number of fragments to weave.
-- `seed`: Starting concept.
+- `length`: Approximate number of granules to weave (default: 10).
+- `seed`: Optional seed word to start the dream.
+
+### Configuration
+
+- `MEMORY_DIR`: Set this environment variable to define where dream journals
+are saved. Defaults to `~/.cache/mcp-dream-weaver`.
 
 ### Configuration
 

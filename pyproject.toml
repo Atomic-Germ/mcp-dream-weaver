@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mcp-dream-weaver"
+version = "1.0.0"
+description = "MCP Dream Weaver - weaves dream-like narratives from granular text fragments"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastmcp>=0.9.0",
+    "pydantic>=2.0.0",
+]
+
+[project.scripts]
+mcp-dream-weaver = "mcp_dream_weaver.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["mcp_dream_weaver"]
